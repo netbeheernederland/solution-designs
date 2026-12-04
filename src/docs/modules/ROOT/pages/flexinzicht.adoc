@@ -1,6 +1,6 @@
-= Flexinzicht
+= Flexinzicht per gebied
 
-Dit ontwerp beschrijft het beoogde gebruiksscenario voor het dataproduct Flexinzicht, alsmede haar achterliggende architectuur en de gemaakte keuzes. 
+Dit ontwerp beschrijft het beoogde gebruiksscenario voor het dataproduct Flexinzicht, alsmede haar achterliggende architectuur en de gemaakte keuzes.
 
 [NOTE]
 ====
@@ -9,7 +9,7 @@ include::partial$data_product.adoc[]
 
 == Reikwijdte
 
-Binnen Netbeheer Nederland (NBNL) lopen meerdere initiatieven die moeten resulteren in dataproducten met 'flex-informatie'. Flexinzicht is een open dataproduct, gebaseerd op de zogenoemde _bouwblokken_ (https://modellen.netbeheernederland.nl/data-products/information-models/nbnl-profile-group[NBNL Profile Group,window=read-later]). Het is de basis voor dataproducten die met steeds meer 'flex-informatie' steeds meer van deze initiatieven ondersteunen. 
+Binnen Netbeheer Nederland (NBNL) lopen meerdere initiatieven die moeten resulteren in dataproducten met 'flex-informatie'. Flexinzicht is een open dataproduct, gebaseerd op de zogenoemde _bouwblokken_ (https://modellen.netbeheernederland.nl/data-products/information-models/nbnl-profile-group[NBNL Profile Group,window=read-later]). Het is de basis voor dataproducten die met steeds meer 'flex-informatie' steeds meer van deze initiatieven ondersteunen.
 
 .Rollen
 [cols="1, 2"]
@@ -23,9 +23,9 @@ Binnen Netbeheer Nederland (NBNL) lopen meerdere initiatieven die moeten resulte
 
 == Functionele eisen
 
-Voor dit dataproduct gelden functionele eisen (_functional requirements_). Deze functionele eisen vertellen wie ("*Als rol*") welke data ("*Wil ik*") nodig heeft en welke meerwaarde ermee gecreëerd wordt ("*Want*"). 
+Voor dit dataproduct gelden functionele eisen (_functional requirements_). Deze functionele eisen vertellen wie ("*Als rol*") welke data ("*Wil ik*") nodig heeft en welke meerwaarde ermee gecreëerd wordt ("*Want*").
 
-// In de functionele eisen kunnen sommige woorden #gemarkeerd# zijn. Dat betekent dat de betekenis van dit woord (in deze context) onduidelijk is. Verderop, bij de *Beslissingen en aannames*, wordt een aanname gedaan over die betekenis. Als dat echter niet lukt, of als er een toelichting nodig is dan is de aanname een verzoek om toelichting. 
+// In de functionele eisen kunnen sommige woorden #gemarkeerd# zijn. Dat betekent dat de betekenis van dit woord (in deze context) onduidelijk is. Verderop, bij de *Beslissingen en aannames*, wordt een aanname gedaan over die betekenis. Als dat echter niet lukt, of als er een toelichting nodig is dan is de aanname een verzoek om toelichting.
 
 .Functionele eisen
 [cols="2, 3, 8, 7"]
@@ -46,7 +46,7 @@ Voor dit dataproduct gelden functionele eisen (_functional requirements_). Deze 
   * de definities conform de definities van de Capaciteitskaart zijn.
 
   |dat geeft inzicht in de frequentie en duur van de verwachte (over)belasting in de voedingsgebieden waardoor ik het juiste energie-advies kan geven.
- 
+
 |===
 
 Het verschil tussen de GATCa en de GBTCa kan gecombineerd worden met de GBTCi. Hierdoor kan een  geprognostiseerd tekort aan transportcapaciteit ten behoeve van afname gecompenseerd worden door GBTCi. Iets soortgelijks geldt voor het verschil tussen GATCi en GBTCi.
@@ -166,54 +166,54 @@ Dit dataproduct wordt als _open_ dataproduct aangeboden.
 |===
 |ID |Type |Beschrijving
 
- |TA {counter:bea} 
- |Aanname 
+ |TA {counter:bea}
+ |Aanname
  |De data voor dit dataproduct wordt aangeleverd conform het ingerichte proces: Bij elke __system operator__ (DSO, TSO) door het __data deel team__ per NBNL Profiel (bouwblok) in JSON-LD validerend tegen de bijbehorende ShaCL
- 
- |TA {counter:bea} 
- |Aanname 
+
+ |TA {counter:bea}
+ |Aanname
  |Het doel van die dataproduct is _inzicht_, niet _sturing_ en ook niet _financiële afhandeling_
- 
- |TA {counter:bea} 
- |Beslissing 
+
+ |TA {counter:bea}
+ |Beslissing
  |Dit dataproduct prognotiseert tot 3 jaren vooruit
- 
- |TA {counter:bea} 
- |Beslissing 
+
+ |TA {counter:bea}
+ |Beslissing
  |Voor dit dataproduct is _wachtrij-informatie_ buiten scope.
- 
- |TA {counter:bea} 
- |Beslissing 
+
+ |TA {counter:bea}
+ |Beslissing
 // [Doco 00.05] - Overzicht.ppt
  |Dit dataproduct geef inzicht in _voedingsgebieden_, niet uitsluitend _congestiegebieden_
-  
- |TA {counter:bea} 
- |Beslissing 
+
+ |TA {counter:bea}
+ |Beslissing
 // [Doco 00.05] - Overzicht.ppt
  |Dit dataproduct geeft inzicht MS-niveau, niet LS en (nog) niet (E)HS
-  
- |TA {counter:bea} 
- |Beslissing 
+
+ |TA {counter:bea}
+ |Beslissing
 // [Doco 00.05] - Overzicht.ppt
  |Dit dataproduct bevat __prognoses__, geen _historische cijfers_
 
- |TA {counter:bea} 
- |Beslissing 
+ |TA {counter:bea}
+ |Beslissing
 // [Doco 00.05] - Overzicht.ppt
  |De granulariteit van dit dataproduct is per uur, niet per 15 minuten.
 
- |TA {counter:bea} 
- |Beslissing 
+ |TA {counter:bea}
+ |Beslissing
 // [Doco 00.05] - Overzicht.ppt
  |Dit dataproduct bevat geen aggregatie per dag, maand of jaar
 
- |TA {counter:bea} 
- |Aanname 
+ |TA {counter:bea}
+ |Aanname
 // [Doco 00.05] - Overzicht.ppt
  |Dit dataproduct bevat geen afgeleide data
 
- |TA {counter:bea} 
- |Beslissing 
+ |TA {counter:bea}
+ |Beslissing
 // [Doco 00.05] - Overzicht.ppt
  |Dit dataproduct geeft inzicht in afname en invoeding los van elkaar en niet gecombineerd
 
