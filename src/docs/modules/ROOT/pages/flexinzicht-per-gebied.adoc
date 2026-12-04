@@ -37,31 +37,28 @@ Voor dit dataproduct gelden functionele eisen (_functional requirements_). Deze 
 //een uniforme prognose van https://begrippen.netbeheernederland.nl/doc/2whwi[aanwezige], https://begrippen.netbeheernederland.nl/doc/7bs28[benodigde] en https://begrippen.netbeheernederland.nl/doc/bma66[regelbare] https://begrippen.netbeheernederland.nl/doc/dwk8c[transportcapaciteit] in een https://begrippen.netbeheernederland.nl/doc/8eytm[voedingsgebied] en een https://begrippen.netbeheernederland.nl/doc/7qmcr[congestiegebied]
   a|een uniform overzicht van
 
-  * geprognostiseerde https://begrippen.netbeheernederland.nl/doc/2whwi[aanwezige transportcapaciteit], zowel ten behoeve van zowel https://begrippen.netbeheernederland.nl/doc/3j33z[afname] als van https://begrippen.netbeheernederland.nl/doc/j8cpp[invoeding] (GATCa, resp. GATCi)
-  * geprognostiseerde https://begrippen.netbeheernederland.nl/doc/7bs28[benodigde  transportcapaciteit], zowel ten behoeve van zowel https://begrippen.netbeheernederland.nl/doc/3j33z[afname] als van https://begrippen.netbeheernederland.nl/doc/j8cpp[invoeding] (GBTCa, resp. GBTCi)
+  * geprognostiseerde https://begrippen.netbeheernederland.nl/doc/2whwi[aanwezige transportcapaciteit], zowel ten behoeve van zowel https://begrippen.netbeheernederland.nl/doc/3j33z[afname] als van https://begrippen.netbeheernederland.nl/doc/j8cpp[invoeding]
+  * geprognostiseerde https://begrippen.netbeheernederland.nl/doc/7bs28[benodigde  transportcapaciteit], zowel ten behoeve van zowel https://begrippen.netbeheernederland.nl/doc/3j33z[afname] als van https://begrippen.netbeheernederland.nl/doc/j8cpp[invoeding]
   * van MS/LS-transformatoren
-  * in https://begrippen.netbeheernederland.nl/doc/8eytm[voedingsgebied]en, niet uitsluitend van https://begrippen.netbeheernederland.nl/doc/7qmcr[congestiegebieden],
+  * in https://begrippen.netbeheernederland.nl/doc/8eytm[voedingsgebied]en,
    * drie jaren vooruit geprognostiseerd, in tijdsblokken van 60 minuten (uur) die
   * elk kwartaal wordt bijgewerkt en waarvan
-  * de definities conform de definities van de Capaciteitskaart zijn.
+  * de definities conform de definities van het Begrippenkader van Netbeheer Nederland zijn.
 
   |dat geeft inzicht in de frequentie en duur van de verwachte (over)belasting in de voedingsgebieden waardoor ik het juiste energie-advies kan geven.
 
 |===
 
-Het verschil tussen de GATCa en de GBTCa kan gecombineerd worden met de GBTCi. Hierdoor kan een  geprognostiseerd tekort aan transportcapaciteit ten behoeve van afname gecompenseerd worden door GBTCi. Iets soortgelijks geldt voor het verschil tussen GATCi en GBTCi.
+Door de _benodigde transportcapaciteit_ te vergelijken met de _aanwezige
+transportcapaciteit_ wordt inzicht gecreëerd in geprognostiseerde tekorten.
 
 == Dataservice
 
-Het gebruiksscenario beschrijft de _happy flow_, niet het uitvalproces. Deze dient apart beschreven en geïmplementeerd te worden.
-
-=== Gebruiksscenario
-
-include::partial$flexinzicht/gebruiksscenario.adoc[]
+include::partial$use_case.adoc[]
 
 === Architectuur
 
-include::partial$flexinzicht/architecture.adoc[]
+include::partial$architecture.adoc[]
 
 == Dataset
 
@@ -81,45 +78,21 @@ gebruikt:
 |Operation ≥ 3.0
 |-
 
-|Congestiegebied
-|Asset, Geographical Location
-|-
-
 |Connectiviteit (huidig net)
 |Equipment ≥ 3.0
-|Er wordt een JSON-LD bestand gemaakt vanaf elk onderstation (`Substation` met `BaseVoltage` van 150 kV of 220 kV secundair) tot aan de bijbehorende laagspanningsstations (0,4 kV) met `PowerTransformer`-s en postcodegebieden.
+|Er wordt een JSON-LD bestand gemaakt vanaf onderstation (`Substation` met `BaseVoltage` van 150 kV of 220 kV secundair) tot aan de bijbehorende laagspanningsstations (0,4 kV) met `PowerTransformer`-s en postcodegebieden.
 
 |Gevraagde transportcapaciteit
-|Operation
+|Operation ≥ 3.0
 |-
 
-|Knelpunt
-|Equipment, Asset
-|-
-
-|Locatie (postcode+huisnummer)
+|Locatie (postcode6)
 |Geographical Location ≥ 1.3
 |Postcodegebied (1234AB) ingevoed door `Substation`.
-
-|Locatie (WGS84)
-|Equipment, Geographical Location
-|-
-
-|Netuitbreiding
-|Asset
-|-
 
 |Netveiligheid
 |Equipment ≥ 3.0
 |SeriesEquipmentDependentLimit, daar waar groepen van netfuncties een gezamenlijke `Aanwezige transportcapaciteit` hebben.
-
-|Overdrachtspunt
-|Equipment, Topology
-|-
-
-|Regelbare transportcapaciteit
-|Operation
-|-
 
 |Topologie
 |Topology ≥ 2.0
@@ -128,10 +101,6 @@ gebruikt:
 |Voedingsgebied
 |Equipment ≥ 3.0, Topology
 |`TransformerEnd.endNumber` `2` of `3` als beginpunt van een voedingsgebied.
-
-|Wachtrij
-|Equipment, Operation
-|-
 
 |===
 
@@ -146,7 +115,7 @@ include::partial$four_v.adoc[]
 |===
 |Dataproduct |Volume |Variety |Veracity |Velocity
 
-|flexinzicht
+|#TODO: Flexinzicht per gebied#
 |_Kan in deze fase nog niet bepaald worden._
 |Gestructureerd
 |Hoog, de dataset wordt samengesteld uit gegevens vanuit de _NBNL Profile Group_
@@ -168,11 +137,11 @@ Dit dataproduct wordt als _open_ dataproduct aangeboden.
 
  |TA {counter:bea}
  |Aanname
- |De data voor dit dataproduct wordt aangeleverd conform het ingerichte proces: Bij elke __system operator__ (DSO, TSO) door het __data deel team__ per NBNL Profiel (bouwblok) in JSON-LD validerend tegen de bijbehorende ShaCL
+ |De data voor dit dataproduct wordt aangeleverd conform het ingerichte proces: Bij elke __system operator__ (DSO, TSO) door het __data deel team__ per NBNL Profiel (bouwblok) in JSON-LD validerend tegen de bijbehorende SHACL
 
  |TA {counter:bea}
  |Aanname
- |Het doel van die dataproduct is _inzicht_, niet _sturing_ en ook niet _financiële afhandeling_
+ |Het doel van dit dataproduct is _inzicht_, niet _sturing_ en ook niet _financiële afhandeling_
 
  |TA {counter:bea}
  |Beslissing
@@ -180,7 +149,7 @@ Dit dataproduct wordt als _open_ dataproduct aangeboden.
 
  |TA {counter:bea}
  |Beslissing
- |Voor dit dataproduct is _wachtrij-informatie_ buiten scope.
+ |Voor dit dataproduct is _wachtrij-informatie_ buiten scope
 
  |TA {counter:bea}
  |Beslissing
@@ -190,7 +159,7 @@ Dit dataproduct wordt als _open_ dataproduct aangeboden.
  |TA {counter:bea}
  |Beslissing
 // [Doco 00.05] - Overzicht.ppt
- |Dit dataproduct geeft inzicht MS-niveau, niet LS en (nog) niet (E)HS
+ |Dit dataproduct geeft inzicht op MS-niveau, niet LS en (nog) niet (E)HS
 
  |TA {counter:bea}
  |Beslissing
@@ -200,7 +169,7 @@ Dit dataproduct wordt als _open_ dataproduct aangeboden.
  |TA {counter:bea}
  |Beslissing
 // [Doco 00.05] - Overzicht.ppt
- |De granulariteit van dit dataproduct is per uur, niet per 15 minuten.
+ |De granulariteit van dit dataproduct is per uur
 
  |TA {counter:bea}
  |Beslissing
@@ -219,8 +188,6 @@ Dit dataproduct wordt als _open_ dataproduct aangeboden.
 
  |TA {counter:bea}
  |Aanname
- |Elke netbeheerder heeft meerdere manieren om de geprognostiseerde transportcapaciteiten te berekenen, maar ze gebruiken altijd dezelfde. Het is geen probleem als deze berekeningen tussen netbeheerders  verschillen.
+ |Elke netbeheerder heeft meerdere manieren om de geprognostiseerde transportcapaciteiten te berekenen, maar ze gebruiken altijd dezelfde. Het is geen probleem als deze berekeningen tussen netbeheerders verschillen.
 
 |===
-
-Publicatiedatum vrijdag 27 november 2026.

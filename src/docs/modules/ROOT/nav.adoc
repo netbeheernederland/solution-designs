@@ -1,7 +1,7 @@
 * xref::buurtnet.adoc[]
 * xref::detectie.adoc[]
 * xref::energieprofielen.adoc[]
-* xref::flexinzicht.adoc[]
+* xref::flexinzicht-per-gebied.adoc[]
 * xref::meetdata.adoc[]
 * xref::netcode-h13.adoc[]
 * xref::netbewust-laden.adoc[]

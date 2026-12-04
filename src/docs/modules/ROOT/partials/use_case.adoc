@@ -1,5 +1,5 @@
-Het gebruiksscenario beschrijft niet het uitvalproces (_happy flow_), deze
-stappen dienen apart beschreven en geïmplementeerd te worden.
+Het gebruiksscenario beschrijft het reguliere proces (_happy flow_). Eventuele
+uitval dient apart beschreven en geïmplementeerd te worden.
 
 === Gebruiksscenario
 
