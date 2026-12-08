@@ -15,42 +15,7 @@ grid-columns: 5
 vertical-gap: 80
 horizontal-gap: 160
 
-classes: {
-  *: {
-    style: {
-      shadow: true
-    }
-  }
-  empty: {
-    label: ""
-    style: {
-      fill: transparent
-      stroke-width: 0
-    }
-  }
-  verb: {
-    style: {border-radius: 30}
-  }
-  noun: {
-    style: {border-radius: 4}
-  }
-  artifact: {shape: page}
-  business: {
-    style: {
-      fill: "#ffffaf"
-    }
-  }
-  application: {
-    style: {
-      fill: "#afffff"
-    }
-  }
-  technology: {
-    style: {
-      fill: "#afffaf"
-    }
-  }
-}
+include::partial$diagrams/classes.d2[]
 
 Netbeheerder.class: [noun; business]
 1.class: empty
@@ -99,52 +64,7 @@ Broker -> Extract: "assigned to"
 "Energiedataportaal" -> "Data Product": "accesses (read)"
 "JSON-LD2" -> "Data Product": "realises"
 
-legend: "" {
-  style: {
-    fill: transparent
-    stroke: transparent
-  }
-  grid-rows: 3
-  grid-columns: 2
-  grid-gap: 10
-  near: bottom-right
-  business_color: "" {
-    style: {
-      fill: "#ffffaf"
-      stroke: black
-      stroke-width: 1
-    }
-    width: 10
-    height: 10
-  }
-  business_text: "Business" {
-    shape: text
-  }
-  application_color: "" {
-    style: {
-      fill: "#afffff"
-      stroke: black
-      stroke-width: 1
-    }
-    width: 10
-    height: 10
-  }
-  application_text: "Application" {
-    shape: text
-  }
-  technology_color: "" {
-    style: {
-      fill: "#afffaf"
-      stroke: black
-      stroke-width: 1
-    }
-    width: 10
-    height: 10
-  }
-  technology_text: "Technology" {
-    shape: text
-  }
-}
+include::partial$diagrams/legend.d2[]
 ----
 
 * Netbeheerders leveren via het eigen _Dataloket_ _JSON-LD_ (RDF) onder de

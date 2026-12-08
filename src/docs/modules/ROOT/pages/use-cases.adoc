@@ -61,6 +61,21 @@ a|
 * Topologie
 * Voedingsgebied
 
+|Begrijpen waar het net knelt voor mijn aansluiting
+|HS, MS & LS
+a|
+* Congestiegebied
+* Connectiviteit (huidig net)
+* Knelpunt
+* Koppelpunt TSO/DSO
+* Locatie (postcode+huisnummer)
+* Netuitbreiding
+* Netveiligheid
+* Overdrachtspunt
+* Topologie
+* Voedingsgebied
+* Wachtrij
+
 |Belastingprofielen in beeld
 |HS, MS & LS
 a|
