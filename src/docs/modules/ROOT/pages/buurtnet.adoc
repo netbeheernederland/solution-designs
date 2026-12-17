@@ -273,7 +273,7 @@ gebruikt:
 |Locatie van `Substation`.
 
 |Netveiligheid
-|Equipment >= 2.0
+|Equipment >= 3.0
 |-
 
 |Overdrachtspunt
