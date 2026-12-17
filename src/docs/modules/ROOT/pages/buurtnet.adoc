@@ -244,14 +244,51 @@ alignment met systeemarchitectuur EDSN#.
 
 == Dataset
 
-Voor de informatiebehoefte van Buurtnet worden vier dataproducten vanuit de
-_NBNL Profile Group_ (her)gebruikt:
+Voor de informatiebehoefte van _Buurtnet_ worden de volgende
+https://modellen.netbeheernederland.nl/solution-designs/use-cases#_onderwerpen[onderwerpen]
+gebruikt:
 
-* *Equipment* (EQ): connectiviteit voor het LS-net, definitie van netfuncties
-voor de overige dataproducten;
-* *Operation* (OP): belasting van transformatoren in het LS-net;
-* *GeoLocation* (GL): locatie van aansluitingen in het LS-net;
-* *Topology* (TP): koppeling tussen overdrachtspunt en transformator.
+[cols="1, 1, 2"]
+|===
+|Onderwerp |Profile |Opmerking
+
+|Aanwezige transportcapaciteit
+|Equipment >= 3.0
+|`ActivePowerLimit` op `PowerTransformer`.
+
+|Belastingprofiel (prognose, 24+48u, 15m)
+|Operation >= 3.0
+|-
+
+|Connectiviteit (huidig net)
+|Equipment >= 2.0
+|-
+
+|Locatie (postcode+huisnummer)
+|Geographical Location >= 1.0
+|Postcode/huisnummer (1234AB/1) ingevoed door `PowerTransformer` in `Substation`.
+
+|Locatie (WGS84)
+|Geographical Location >= 1.0
+|Locatie van `Substation`.
+
+|Netveiligheid
+|Equipment >= 2.0
+|-
+
+|Overdrachtspunt
+|Equipment >= 1.0
+|-
+
+|Topologie
+|Topology >= 2.0
+|Relatie tussen `EnergyConsumer` en `PowerTransformerEnd`.
+
+|Voedingsgebied
+|Equipment >= 3.0
+|Verzameling van overdrachtspunten ingevoed door een `PowerTransformerEnd`.
+
+|===
 
 === Volume, variety, veracity, velocity
 
@@ -264,30 +301,12 @@ include::partial$four_v.adoc[]
 |===
 |Dataproduct |Volume |Variety |Veracity |Velocity
 
-|https://modellen.netbeheernederland.nl/nbnl-equipment[Equipment]
+|#TODO: Publicatie business service EDSN?#
 |Midden, < 300MB (ongecomprimeerd)
 |Gestructureerd
-|Hoog, de dataset wordt samengesteld uit gegevens voor connectiviteit en
-aansluitingen.
-|Laag, verandert alleen wanneer de connectiviteit van het LS-net verandert
+|Hoog, de dataset wordt samengesteld uit gegevens vanuit de _NBNL Profile Group_.
+|Laag, verandert alleen wanneer de connectiviteit van het gepubliceerde net verandert
 
-|https://modellen.netbeheernederland.nl/nbnl-operation[Operation]
-|Midden, < 300MB (ongecomprimeerd)
-|Gestructureerd
-|
-|Hoog, minimaal één maal per 24 uur (zie <<_functionele_eisen>>)
-
-|https://modellen.netbeheernederland.nl/nbnl-geographical-location[GeoLocation]
-|Laag, < 100MB (ongecomprimeerd)
-|Gestructureerd
-|
-|Laag, verandert alleen wanneer de connectiviteit van het LS-net verandert
-
-|https://modellen.netbeheernederland.nl/nbnl-topology[Topology]
-|Laag, < 100MB (ongecomprimeerd)
-|Gestructureerd
-|
-|Laag, verandert alleen wanneer de connectiviteit van het LS-net verandert
 |===
 
 == Voorwaarden
@@ -345,4 +364,5 @@ gekoppeld via mRID.
 |04-12-2025
 |Beslissing
 |De dataproducten zijn vindbaar via het _NBNL Dataportaal_.
+
 |===
