@@ -253,7 +253,7 @@ gebruikt:
 |Onderwerp |Profile |Opmerking
 
 |Aanwezige transportcapaciteit
-|Equipment >= 3.0
+|Equipment >= 2.0
 |`ActivePowerLimit` op `PowerTransformer`.
 
 |Belastingprofiel (prognose, 24+48u, 15m)
@@ -285,7 +285,7 @@ gebruikt:
 |Relatie tussen `EnergyConsumer` en `PowerTransformerEnd`.
 
 |Voedingsgebied
-|Equipment >= 3.0
+|Equipment >= 2.0
 |Verzameling van overdrachtspunten ingevoed door een `PowerTransformerEnd`.
 
 |===
